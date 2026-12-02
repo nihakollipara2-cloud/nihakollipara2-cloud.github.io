@@ -25,11 +25,6 @@
     html { scroll-behavior: smooth; }
     body { background-color: var(--bg); color: var(--text-primary); line-height: 1.65; }
 
-    /* PURE CSS TOGGLE SO IT ALWAYS OPENS RELIABLY */
-    #toggle-profile {
-      display: none;
-    }
-
     /* WELCOME COVER SCREEN */
     #welcome-screen {
       min-height: 100vh;
@@ -40,10 +35,6 @@
       text-align: center;
       padding: 2rem 1.5rem;
       background: radial-gradient(circle at top, #eef2ff 0%, #fafaf9 75%);
-    }
-
-    #toggle-profile:checked ~ #welcome-screen {
-      display: none;
     }
 
     .welcome-card {
@@ -102,20 +93,18 @@
       gap: 0.5rem;
       background: var(--accent);
       color: #fff;
+      border: none;
       padding: 0.85rem 1.8rem;
       border-radius: 12px;
       font-size: 0.98rem;
       font-weight: 700;
+      cursor: pointer;
       box-shadow: 0 8px 20px rgba(79, 70, 229, 0.25);
     }
 
     /* MAIN PORTFOLIO CONTENT */
     #portfolio-main {
       display: none;
-    }
-
-    #toggle-profile:checked ~ #portfolio-main {
-      display: block;
     }
 
     /* Navigation */
@@ -341,6 +330,9 @@
 </head>
 <body>
 
-  <!-- HIDDEN CHECKBOX CONTROLS INSTANT SCREEN SWITCH -->
-  <input type="checkbox" id="toggle-profile">
-
+  <!-- WELCOME COVER SCREEN -->
+  <div id="welcome-screen">
+    <div class="welcome-card" onclick="showPortfolio()">
+      <div class="welcome-monogram">KN</div>
+      <h1>Kollipara Niharika <span>Portfolio</span></h1>
+      <p>Machine Learning, Deep Learning, Data Analytics & Web Development</p>
