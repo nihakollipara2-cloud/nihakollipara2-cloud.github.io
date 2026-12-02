@@ -4,335 +4,334 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Kollipara Niharika | Portfolio</title>
-  <link rel="preconnect" href="https://googleapis.com">
-  <link rel="preconnect" href="https://gstatic.com" crossorigin>
-  <link href="https://googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --bg: #fafaf9;
-      --surface: #ffffff;
-      --text-primary: #18181b;
-      --text-secondary: #52525b;
-      --accent: #4f46e5;
-      --accent-hover: #4338ca;
-      --accent-soft: #eef2ff;
-      --teal: #0d9488;
-      --teal-soft: #f0fdfa;
-      --border: #e4e4e7;
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', -apple-system, sans-serif; }
-    html { scroll-behavior: smooth; }
-    body { background-color: var(--bg); color: var(--text-primary); line-height: 1.65; }
-
-    /* WELCOME COVER SCREEN */
-    #welcome-screen {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 2rem 1.5rem;
-      background: radial-gradient(circle at top, #eef2ff 0%, #fafaf9 75%);
+    html {
+      scroll-behavior: smooth;
     }
-
-    .welcome-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 3rem 2.5rem;
-      border-radius: 24px;
-      max-width: 540px;
-      width: 100%;
-      box-shadow: 0 20px 40px rgba(79, 70, 229, 0.08);
-      cursor: pointer;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .welcome-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 24px 48px rgba(79, 70, 229, 0.14);
-    }
-
-    .welcome-monogram {
-      width: 68px;
-      height: 68px;
-      border-radius: 18px;
-      background: var(--accent);
-      color: #fff;
-      font-size: 1.5rem;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 0 auto 1.4rem;
-      box-shadow: 0 10px 25px rgba(79, 70, 229, 0.25);
-    }
-
-    .welcome-card h1 {
-      font-size: 2.3rem;
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      color: var(--text-primary);
-      margin-bottom: 0.6rem;
-    }
-
-    .welcome-card h1 span {
-      color: var(--accent);
-    }
-
-    .welcome-card p {
-      color: var(--text-secondary);
-      font-size: 1rem;
-      margin-bottom: 1.8rem;
-    }
-
-    .enter-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      background: var(--accent);
-      color: #fff;
-      border: none;
-      padding: 0.85rem 1.8rem;
-      border-radius: 12px;
-      font-size: 0.98rem;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: 0 8px 20px rgba(79, 70, 229, 0.25);
-    }
-
-    /* MAIN PORTFOLIO CONTENT */
-    #portfolio-main {
-      display: none;
+    body {
+      background-color: #f8fafc;
+      color: #1e293b;
+      line-height: 1.6;
     }
 
     /* Navigation */
     nav {
-      background: rgba(255, 255, 255, 0.95);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
+      background-color: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 15px 20px;
       position: sticky;
       top: 0;
       z-index: 100;
-      padding: 1rem 1.5rem;
-    }
-    .nav-inner {
-      max-width: 980px;
-      margin: 0 auto;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      max-width: 100%;
     }
-    .brand { font-weight: 800; font-size: 1.05rem; color: var(--text-primary); cursor: pointer; }
-    .brand span { color: var(--accent); }
-    .nav-links { display: flex; gap: 1.5rem; }
-    .nav-links a { text-decoration: none; color: var(--text-secondary); font-size: 0.9rem; font-weight: 600; }
-    .nav-links a:hover { color: var(--accent); }
-
-    /* Hero Section */
-    header {
-      background: linear-gradient(180deg, #eef2ff 0%, #fafaf9 100%);
-      padding: 4rem 1.5rem 3.2rem;
-      text-align: center;
-      border-bottom: 1px solid var(--border);
-    }
-    .hero-badge {
-      display: inline-block;
-      background: var(--surface);
-      color: var(--accent);
-      border: 1px solid #c7d2fe;
-      padding: 0.35rem 0.95rem;
-      border-radius: 999px;
-      font-size: 0.82rem;
+    .nav-title {
       font-weight: 700;
-      margin-bottom: 1.1rem;
+      font-size: 1.1rem;
+      color: #4f46e5;
     }
-    header h2 {
-      font-size: 2.5rem;
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      color: var(--text-primary);
-      margin-bottom: 0.6rem;
-    }
-    .hero-subtitle {
-      max-width: 620px;
-      margin: 0 auto 1.8rem;
-      color: var(--text-secondary);
-      font-size: 1.05rem;
-    }
-    .hero-buttons { display: flex; justify-content: center; gap: 0.9rem; flex-wrap: wrap; }
-    .btn {
-      padding: 0.72rem 1.4rem;
-      border-radius: 10px;
-      font-size: 0.92rem;
-      font-weight: 600;
+    .nav-links a {
       text-decoration: none;
-      cursor: pointer;
-      border: none;
-      transition: all 0.2s ease;
+      color: #475569;
+      margin-left: 18px;
+      font-weight: 600;
+      font-size: 0.95rem;
     }
-    .btn-primary { background: var(--accent); color: #fff; }
-    .btn-primary:hover { background: var(--accent-hover); }
-    .btn-secondary { background: var(--surface); color: var(--text-primary); border: 1px solid var(--border); }
-    .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+    .nav-links a:hover {
+      color: #4f46e5;
+    }
 
-    /* Main Container */
-    .container { max-width: 980px; margin: 2.5rem auto; padding: 0 1.5rem; }
+    /* Header / Welcome Banner */
+    header {
+      background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%);
+      text-align: center;
+      padding: 60px 20px;
+      border-bottom: 1px solid #c7d2fe;
+    }
+    .badge {
+      display: inline-block;
+      background-color: #ffffff;
+      color: #4f46e5;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      border: 1px solid #c7d2fe;
+    }
+    header h1 {
+      font-size: 2.5rem;
+      color: #0f172a;
+      margin-bottom: 10px;
+    }
+    header p {
+      font-size: 1.1rem;
+      color: #475569;
+      max-width: 600px;
+      margin: 0 auto 24px;
+    }
+    .btn {
+      display: inline-block;
+      background-color: #4f46e5;
+      color: #ffffff;
+      padding: 12px 24px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin: 5px;
+    }
+    .btn:hover {
+      background-color: #4338ca;
+    }
+    .btn-outline {
+      background-color: #ffffff;
+      color: #4f46e5;
+      border: 1px solid #4f46e5;
+    }
+    .btn-outline:hover {
+      background-color: #eef2ff;
+    }
 
-    /* Metrics Strip */
-    .metrics-grid {
+    /* Main Layout */
+    .container {
+      max-width: 960px;
+      margin: 30px auto;
+      padding: 0 20px;
+    }
+
+    /* Stats Row */
+    .stats {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 1.2rem;
-      margin-bottom: 2.5rem;
+      gap: 15px;
+      margin-bottom: 30px;
     }
-    .metric-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 1.4rem;
+    .stat-box {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 20px;
       text-align: center;
     }
-    .metric-card h3 { font-size: 1.65rem; font-weight: 800; color: var(--accent); margin-bottom: 0.2rem; }
-    .metric-card p { font-size: 0.85rem; color: var(--text-secondary); font-weight: 600; }
-
-    /* Content Sections */
-    .section-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 2rem;
-      margin-bottom: 2rem;
+    .stat-box h2 {
+      color: #4f46e5;
+      font-size: 1.6rem;
+      margin-bottom: 4px;
     }
-    .section-header { margin-bottom: 1.3rem; }
-    .section-header h2 { font-size: 1.45rem; font-weight: 800; color: var(--text-primary); }
-    .section-header p { font-size: 0.92rem; color: var(--text-secondary); margin-top: 0.2rem; }
+    .stat-box p {
+      color: #64748b;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    /* Sections */
+    section {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 28px;
+      margin-bottom: 28px;
+    }
+    section h2 {
+      font-size: 1.5rem;
+      color: #0f172a;
+      margin-bottom: 14px;
+      border-bottom: 2px solid #f1f5f9;
+      padding-bottom: 8px;
+    }
 
     /* Skills */
-    .skills-wrapper { display: flex; flex-wrap: wrap; gap: 0.65rem; }
-    .skill-pill {
-      background: var(--bg);
-      color: var(--text-primary);
-      border: 1px solid var(--border);
-      padding: 0.5rem 1rem;
-      border-radius: 999px;
-      font-size: 0.88rem;
+    .skills-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .skill {
+      background-color: #eef2ff;
+      color: #3730a3;
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 0.9rem;
       font-weight: 600;
     }
 
-    /* Filter Pills */
-    .filter-tabs { display: flex; gap: 0.55rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
-    .filter-tab {
-      background: var(--bg);
-      color: var(--text-secondary);
-      border: 1px solid var(--border);
-      padding: 0.48rem 1rem;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .filter-tab.active, .filter-tab:hover {
-      background: var(--accent);
-      color: #fff;
-      border-color: var(--accent);
-    }
-
-    /* Project Cards */
+    /* Projects Grid */
     .projects-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 1.3rem;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 18px;
     }
     .project-card {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 1.5rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 20px;
     }
-    .project-domain {
+    .project-tag {
       display: inline-block;
-      font-size: 0.74rem;
+      background-color: #ccfbf1;
+      color: #0f766e;
+      font-size: 0.78rem;
       font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--teal);
-      background: var(--teal-soft);
-      padding: 0.25rem 0.65rem;
+      padding: 4px 10px;
       border-radius: 6px;
-      margin-bottom: 0.75rem;
+      margin-bottom: 10px;
     }
-    .project-card h3 { font-size: 1.12rem; font-weight: 700; color: var(--text-primary); margin-bottom: 0.55rem; }
-    .project-card p { font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 1rem; }
-    
-    .project-details {
-      display: none;
-      background: var(--accent-soft);
-      border-radius: 8px;
-      padding: 0.85rem;
-      margin-bottom: 1rem;
-      font-size: 0.84rem;
-      color: var(--text-primary);
-      border-left: 3px solid var(--accent);
+    .project-card h3 {
+      font-size: 1.1rem;
+      color: #0f172a;
+      margin-bottom: 8px;
     }
-    .project-details.open { display: block; }
-
-    .tags-row { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1rem; }
-    .tech-tag {
-      font-size: 0.76rem;
+    .project-card p {
+      font-size: 0.92rem;
+      color: #475569;
+      margin-bottom: 12px;
+    }
+    .tech-line {
+      font-size: 0.82rem;
       font-weight: 600;
-      color: var(--text-secondary);
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 0.22rem 0.6rem;
-      border-radius: 6px;
+      color: #4f46e5;
     }
 
-    .details-btn {
-      width: 100%;
-      background: var(--surface);
-      color: var(--accent);
-      border: 1px solid #c7d2fe;
-      padding: 0.55rem;
-      border-radius: 8px;
-      font-size: 0.84rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .details-btn:hover { background: var(--accent-soft); }
-
-    /* Contact Section */
-    .contact-actions { display: flex; flex-wrap: wrap; gap: 0.85rem; align-items: center; }
-
+    /* Footer */
     footer {
       text-align: center;
-      padding: 2rem 1.5rem;
-      color: var(--text-secondary);
-      font-size: 0.88rem;
-      border-top: 1px solid var(--border);
-      margin-top: 2rem;
+      padding: 25px 15px;
+      color: #64748b;
+      font-size: 0.9rem;
     }
 
-    @media (max-width: 640px) {
-      .welcome-card { padding: 2.2rem 1.5rem; }
-      .welcome-card h1 { font-size: 1.85rem; }
-      .nav-inner { flex-direction: column; gap: 0.7rem; }
-      header { padding: 3.2rem 1.2rem 2.5rem; }
-      header h2 { font-size: 1.95rem; }
-      .metrics-grid { grid-template-columns: 1fr; }
-      .section-box { padding: 1.4rem; }
+    @media (max-width: 600px) {
+      header h1 { font-size: 1.9rem; }
+      .stats { grid-template-columns: 1fr; }
+      nav { flex-direction: column; gap: 8px; }
+      .nav-links a { margin: 0 8px; }
     }
   </style>
 </head>
 <body>
 
-  <!-- WELCOME COVER SCREEN -->
-  <div id="welcome-screen">
-    <div class="welcome-card" onclick="showPortfolio()">
-      <div class="welcome-monogram">KN</div>
-      <h1>Kollipara Niharika <span>Portfolio</span></h1>
-      <p>Machine Learning, Deep Learning, Data Analytics & Web Development</p>
+  <nav>
+    <div class="nav-title">Kollipara Niharika Portfolio</div>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <header>
+    <div class="badge">Kollipara Niharika Portfolio</div>
+    <h1>Kollipara Niharika</h1>
+    <p>Machine Learning Enthusiast, Deep Learning Builder & Web Developer</p>
+    <a href="#projects" class="btn">View My 6 Projects</a>
+    <a href="#contact" class="btn btn-outline">Contact Me</a>
+  </header>
+
+  <div class="container">
+    <div class="stats">
+      <div class="stat-box">
+        <h2>6</h2>
+        <p>Completed Projects</p>
+      </div>
+      <div class="stat-box">
+        <h2>AI & ML</h2>
+        <p>Core Focus</p>
+      </div>
+      <div class="stat-box">
+        <h2>Python & Web</h2>
+        <p>Tech Stack</p>
+      </div>
+    </div>
+
+    <section id="about">
+      <h2>About Me</h2>
+      <p>Hello! I am <strong>Kollipara Niharika</strong>. I focus on building practical solutions in Machine Learning, Deep Learning, Data Analytics, and Web Development. My work includes customer satisfaction prediction, medical image classification, customer segmentation, facial emotion recognition, and responsive web design.</p>
+    </section>
+
+    <section id="skills">
+      <h2>Technical Skills</h2>
+      <div class="skills-list">
+        <span class="skill">Python</span>
+        <span class="skill">Machine Learning</span>
+        <span class="skill">Deep Learning</span>
+        <span class="skill">Computer Vision</span>
+        <span class="skill">Data Analytics</span>
+        <span class="skill">Random Forest & LightGBM</span>
+        <span class="skill">Jupyter Notebook</span>
+        <span class="skill">HTML5 & CSS3</span>
+        <span class="skill">Java</span>
+        <span class="skill">Git & GitHub Pages</span>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2>My Projects (6)</h2>
+      <div class="projects-grid">
+        <div class="project-card">
+          <span class="project-tag">Machine Learning</span>
+          <h3>1. Flipkart Customer Satisfaction (CSAT) Prediction</h3>
+          <p>Predicted customer satisfaction scores using Decision Tree, LightGBM, and Random Forest models, achieving highest accuracy with Random Forest.</p>
+          <div class="tech-line">Python • Random Forest • LightGBM</div>
+        </div>
+
+        <div class="project-card">
+          <span class="project-tag">Deep Learning</span>
+          <h3>2. Brain Tumor MRI Classification</h3>
+          <p>Built a deep learning image classification model in Python to detect and classify brain tumors from MRI scan images.</p>
+          <div class="tech-line">Python • Deep Learning • Medical Imaging</div>
+        </div>
+
+        <div class="project-card">
+          <span class="project-tag">Data Analytics</span>
+          <h3>3. Shopper Spectrum: Customer Segmentation & Recommendation</h3>
+          <p>Analyzed customer purchasing behavior to segment shoppers and recommend relevant products.</p>
+          <div class="tech-line">Python • Clustering • Recommender System</div>
+        </div>
+
+        <div class="project-card">
+          <span class="project-tag">Computer Vision</span>
+          <h3>4. DeepFER: Facial Emotion Recognition</h3>
+          <p>Developed a deep learning model to recognize and classify human facial emotions from images.</p>
+          <div class="tech-line">Deep Learning • Computer Vision • Jupyter</div>
+        </div>
+
+        <div class="project-card">
+          <span class="project-tag">Data Science</span>
+          <h3>5. Tourism Experience Analytics</h3>
+          <p>Created a tourism analytics system combining classification, prediction, and personalized travel recommendations.</p>
+          <div class="tech-line">Python • Classification • Prediction</div>
+        </div>
+
+        <div class="project-card">
+          <span class="project-tag">Web Development</span>
+          <h3>6. Personal Portfolio Website</h3>
+          <p>Designed and deployed a mobile-responsive personal portfolio website hosted live on GitHub Pages.</p>
+          <div class="tech-line">HTML5 • CSS3 • GitHub Pages</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <p style="margin-bottom: 14px;">Email: <strong>niha.kollipara2@gmail.com</strong></p>
+      <a href="mailto:niha.kollipara2@gmail.com" class="btn">Send Email</a>
+    </section>
+  </div>
+
+  <footer>
+    <p>Developed by Kollipara Niharika</p>
+  </footer>
+
+</body>
+</html>
