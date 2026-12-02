@@ -6,69 +6,148 @@
   <title>Kollipara Niharika | Portfolio</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body { background-color: #f4f6f9; color: #333; line-height: 1.6; }
-    header { background: #1e293b; color: #fff; text-align: center; padding: 3rem 1.5rem; }
-    header h1 { font-size: 2rem; margin-bottom: 0.5rem; }
+    html { scroll-behavior: smooth; }
+    body { background-color: #f4f6f9; color: #333; line-height: 1.6; transition: background 0.3s, color 0.3s; }
+    
+    /* Navigation Bar */
+    nav { background: #0f172a; padding: 0.8rem; text-align: center; position: sticky; top: 0; z-index: 100; border-bottom: 1px solid #334155; }
+    nav a { color: #f8fafc; margin: 0 12px; font-size: 0.95rem; font-weight: 500; }
+    nav a:hover { color: #38bdf8; }
+
+    /* Header */
+    header { background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); color: #fff; text-align: center; padding: 3.5rem 1.5rem; }
+    header h1 { font-size: 2.2rem; margin-bottom: 0.5rem; }
     header p { color: #cbd5e1; font-size: 1.1rem; }
-    .container { max-width: 800px; margin: 2rem auto; padding: 0 1.2rem; }
-    section { background: #fff; padding: 1.5rem; margin-bottom: 1.5rem; border-radius: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
-    h2 { color: #0f172a; margin-bottom: 0.8rem; border-bottom: 2px solid #e2e8f0; padding-bottom: 0.4rem; }
-    .skills { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-    .skill-tag { background: #e0f2fe; color: #0369a1; padding: 0.4rem 0.8rem; border-radius: 20px; font-size: 0.9rem; font-weight: 500; }
-    .project { margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #f1f5f9; }
+    .btn-toggle { margin-top: 1.2rem; padding: 0.5rem 1.1rem; border: none; border-radius: 20px; background: #38bdf8; color: #0f172a; font-weight: 600; cursor: pointer; font-size: 0.9rem; }
+
+    /* Main Container */
+    .container { max-width: 820px; margin: 2rem auto; padding: 0 1.2rem; }
+    section { background: #fff; padding: 1.6rem; margin-bottom: 1.5rem; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); transition: background 0.3s; }
+    h2 { color: #0f172a; margin-bottom: 1rem; border-bottom: 2px solid #e2e8f0; padding-bottom: 0.4rem; }
+    
+    /* Skills */
+    .skills { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .skill-tag { background: #e0f2fe; color: #0369a1; padding: 0.4rem 0.9rem; border-radius: 20px; font-size: 0.9rem; font-weight: 600; }
+    
+    /* Projects */
+    .project { margin-bottom: 1.3rem; padding-bottom: 1.3rem; border-bottom: 1px solid #e2e8f0; }
     .project:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
-    .project h3 { color: #1e293b; font-size: 1.1rem; }
+    .project h3 { color: #1e293b; font-size: 1.15rem; margin-bottom: 0.3rem; }
+    .project-btn { display: inline-block; margin-top: 0.6rem; background: #0f172a; color: #fff; padding: 0.4rem 0.9rem; border-radius: 6px; font-size: 0.85rem; font-weight: 500; }
+    .project-btn:hover { background: #0284c7; }
+
     footer { text-align: center; padding: 1.5rem; color: #64748b; font-size: 0.9rem; }
     a { color: #0284c7; text-decoration: none; }
+
+    /* Dark Mode Styles */
+    body.dark { background-color: #0b1120; color: #e2e8f0; }
+    body.dark section { background-color: #1e293b; box-shadow: 0 2px 8px rgba(0,0,0,0.3); }
+    body.dark h2 { color: #38bdf8; border-bottom-color: #334155; }
+    body.dark .project { border-bottom-color: #334155; }
+    body.dark .project h3 { color: #f8fafc; }
+    body.dark .project-btn { background: #38bdf8; color: #0f172a; }
+    body.dark .skill-tag { background: #0f172a; color: #38bdf8; border: 1px solid #334155; }
   </style>
 </head>
 <body>
 
+  <!-- NAVIGATION BAR -->
+  <nav>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
   <!-- HEADER SECTION -->
   <header>
     <h1>Kollipara Niharika</h1>
-    <p>Student & Aspiring Developer</p>
+    <p>Machine Learning Enthusiast & Aspiring Developer</p>
+    <button class="btn-toggle" onclick="toggleDarkMode()">🌙 Dark Mode</button>
   </header>
 
   <div class="container">
     <!-- ABOUT SECTION -->
-    <section>
+    <section id="about">
       <h2>About Me</h2>
-      <p>Hello! I am Kollipara Niharika. I am passionate about web development, programming, and building clean digital solutions. Welcome to my personal portfolio.</p>
+      <p>Hello! I am Kollipara Niharika. I am passionate about Machine Learning, Deep Learning, Data Analytics, and Web Development. I enjoy building predictive models, recommendation systems, and clean web applications.</p>
     </section>
 
     <!-- SKILLS SECTION -->
-    <section>
+    <section id="skills">
       <h2>Skills</h2>
       <div class="skills">
-        <span class="skill-tag">HTML</span>
-        <span class="skill-tag">CSS</span>
-        <span class="skill-tag">Java</span>
         <span class="skill-tag">Python</span>
+        <span class="skill-tag">Machine Learning</span>
+        <span class="skill-tag">Deep Learning</span>
+        <span class="skill-tag">Data Analytics</span>
+        <span class="skill-tag">Jupyter Notebook</span>
+        <span class="skill-tag">HTML & CSS</span>
+        <span class="skill-tag">Java</span>
         <span class="skill-tag">Git & GitHub</span>
       </div>
     </section>
 
     <!-- PROJECTS SECTION -->
-    <section>
+    <section id="projects">
       <h2>Projects</h2>
+      
       <div class="project">
-        <h3>1. Personal Portfolio Website</h3>
-        <p>Developed and deployed my first live responsive website using HTML, CSS, and GitHub Pages during my 1st lab.</p>
+        <h3>1. Flipkart Customer Satisfaction (CSAT) Prediction</h3>
+        <p>Built a Machine Learning classification pipeline using Decision Tree, LightGBM, and Random Forest to predict customer satisfaction scores, with Random Forest achieving the highest accuracy.</p>
+        <a class="project-btn" href="https://github.com" target="_blank">View on GitHub</a>
+      </div>
+
+      <div class="project">
+        <h3>2. Brain Tumor MRI Classification</h3>
+        <p>Developed a Deep Learning image classification solution in Python to detect and classify brain tumors from MRI scans.</p>
+        <a class="project-btn" href="https://github.com" target="_blank">View on GitHub</a>
+      </div>
+
+      <div class="project">
+        <h3>3. Shopper Spectrum: Customer Segmentation & Recommendation</h3>
+        <p>Analyzed customer behavior to segment shoppers based on purchasing patterns and built a relevant product recommendation engine.</p>
+        <a class="project-btn" href="https://github.com" target="_blank">View on GitHub</a>
+      </div>
+
+      <div class="project">
+        <h3>4. Tourism Experience Analytics</h3>
+        <p>Created an end-to-end Python analytics system combining classification, prediction, and personalized recommendations for tourism experiences.</p>
+        <a class="project-btn" href="https://github.com" target="_blank">View on GitHub</a>
+      </div>
+
+      <div class="project">
+        <h3>5. DeepFER (Facial Emotion Recognition)</h3>
+        <p>Implemented a deep learning model using Jupyter Notebook to recognize and classify human facial expressions.</p>
+        <a class="project-btn" href="https://github.com" target="_blank">View on GitHub</a>
+      </div>
+
+      <div class="project">
+        <h3>6. Personal Portfolio Website</h3>
+        <p>Developed and deployed my responsive personal portfolio website using HTML, CSS, JavaScript, and GitHub Pages.</p>
+        <a class="project-btn" href="https://github.com" target="_blank">View on GitHub</a>
       </div>
     </section>
 
     <!-- CONTACT SECTION -->
-    <section>
+    <section id="contact">
       <h2>Contact</h2>
       <p>Email: <a href="mailto:niha.kollipara2@gmail.com">niha.kollipara2@gmail.com</a></p>
-      <p>GitHub: <a href="https://github.com/nihakollipara2-cloud" target="_blank">https://github.com/nihakollipara2-cloud</a></p>
+      <p>GitHub: <a href="https://github.com/nihakollipara2-cloud" target="_blank">github.com/nihakollipara2-cloud</a></p>
     </section>
   </div>
 
   <footer>
     <p>Developed by Kollipara Niharika</p>
   </footer>
+
+  <script>
+    function toggleDarkMode() {
+      document.body.classList.toggle('dark');
+      const btn = document.querySelector('.btn-toggle');
+      btn.textContent = document.body.classList.contains('dark') ? '☀️ Light Mode' : '🌙 Dark Mode';
+    }
+  </script>
 
 </body>
 </html>
