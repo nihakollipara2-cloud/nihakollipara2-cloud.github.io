@@ -16,23 +16,13 @@
       --border: #e2e8f0;
     }
 
-    body.dark {
-      --bg: #0b1120;
-      --card: #1e293b;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent-soft: #0f172a;
-      --border: #334155;
-    }
-
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
     html { scroll-behavior: smooth; }
-    body { background: var(--bg); color: var(--text); line-height: 1.6; transition: all 0.3s ease; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
 
     /* Glass Navigation */
     nav {
-      background: rgba(15, 23, 42, 0.92);
+      background: rgba(15, 23, 42, 0.95);
       backdrop-filter: blur(8px);
       padding: 0.9rem 1rem;
       position: sticky;
@@ -73,7 +63,7 @@
     
     .hero-actions { display: flex; justify-content: center; gap: 0.8rem; flex-wrap: wrap; }
     .btn {
-      padding: 0.6rem 1.2rem;
+      padding: 0.65rem 1.3rem;
       border-radius: 8px;
       font-size: 0.9rem;
       font-weight: 600;
@@ -124,7 +114,7 @@
       border-radius: 20px;
       font-size: 0.88rem;
       font-weight: 600;
-      border: 1px solid var(--border);
+      border: 1px solid #bae6fd;
     }
 
     /* Filter Buttons */
@@ -133,65 +123,88 @@
       background: var(--accent-soft);
       color: var(--text);
       border: 1px solid var(--border);
-      padding: 0.4rem 0.9rem;
+      padding: 0.45rem 0.95rem;
       border-radius: 20px;
       font-size: 0.85rem;
       font-weight: 600;
       cursor: pointer;
+      transition: all 0.2s;
     }
-    .filter-btn.active { background: var(--accent); color: #0f172a; border-color: var(--accent); }
+    .filter-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
 
-    /* Project Cards Grid */
+    /* Responsive Clickable Project Cards */
     .projects-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
       gap: 1.2rem;
     }
     .project-card {
       background: var(--bg);
-      border: 1px solid var(--border);
+      border: 1.5px solid var(--border);
       border-radius: 12px;
-      padding: 1.3rem;
+      padding: 1.35rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: transform 0.25s, box-shadow 0.25s;
-    }
-    .project-card:hover { transform: translateY(-4px); box-shadow: 0 10px 20px rgba(0,0,0,0.08); }
-    .project-card h3 { font-size: 1.05rem; margin-bottom: 0.5rem; color: var(--text); }
-    .project-card p { font-size: 0.9rem; color: var(--muted); margin-bottom: 1rem; }
-    .tech-stack { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1rem; }
-    .tech-badge { font-size: 0.75rem; background: var(--card); color: var(--accent); padding: 0.2rem 0.6rem; border-radius: 6px; border: 1px solid var(--border); font-weight: 600; }
-    .project-link {
-      display: inline-block;
-      text-align: center;
-      background: var(--accent);
-      color: #0f172a;
-      padding: 0.5rem 0.9rem;
-      border-radius: 8px;
-      font-size: 0.85rem;
-      font-weight: 600;
       text-decoration: none;
+      color: inherit;
+      cursor: pointer;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .project-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--accent);
+      box-shadow: 0 12px 24px rgba(2, 132, 199, 0.12);
+    }
+    .project-card:active {
+      transform: scale(0.98);
+    }
+    .project-card h3 { font-size: 1.08rem; margin-bottom: 0.5rem; color: var(--text); transition: color 0.2s; }
+    .project-card:hover h3 { color: var(--accent); }
+    .project-card p { font-size: 0.9rem; color: var(--muted); margin-bottom: 1rem; }
+    .tech-stack { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.1rem; }
+    .tech-badge { font-size: 0.75rem; background: #fff; color: var(--accent); padding: 0.22rem 0.6rem; border-radius: 6px; border: 1px solid #bae6fd; font-weight: 600; }
+    
+    .project-cta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--accent);
+      color: #fff;
+      padding: 0.55rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+    .project-card:hover .project-cta {
+      background: #0369a1;
     }
 
     /* Contact Box */
-    .contact-grid { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }
+    .contact-grid { display: flex; flex-wrap: wrap; gap: 0.8rem; align-items: center; }
     .copy-btn {
       background: var(--accent-soft);
       color: var(--accent);
-      border: 1px solid var(--border);
-      padding: 0.5rem 1rem;
+      border: 1px solid #bae6fd;
+      padding: 0.6rem 1.1rem;
       border-radius: 8px;
       font-weight: 600;
       cursor: pointer;
       font-size: 0.9rem;
+      transition: background 0.2s;
     }
+    .copy-btn:hover { background: #bae6fd; }
 
     footer { text-align: center; padding: 1.5rem; color: var(--muted); font-size: 0.88rem; }
 
     @media (max-width: 600px) {
+      header { padding: 3.5rem 1.2rem 3rem; }
       header h1 { font-size: 1.85rem; }
       .stats-grid { grid-template-columns: 1fr; }
+      section { padding: 1.3rem; }
+      .projects-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -210,8 +223,7 @@
     <div class="typing-text" id="typing"></div>
     <div class="hero-actions">
       <a href="#projects" class="btn btn-primary">Explore Projects</a>
-      <a href="https://github.com" target="_blank" class="btn btn-outline">GitHub Profile</a>
-      <button class="btn btn-outline" id="themeBtn" onclick="toggleTheme()">🌙 Dark Mode</button>
+      <a href="https://github.com" target="_blank" class="btn btn-outline">GitHub Profile ↗</a>
     </div>
   </header>
 
@@ -249,15 +261,16 @@
         <span class="skill-tag">Data Analytics</span>
         <span class="skill-tag">Random Forest & LightGBM</span>
         <span class="skill-tag">Jupyter Notebook</span>
-        <span class="skill-tag">HTML5 & CSS3</span>
+        <span class="skill-tag">HTML & CSS</span>
         <span class="skill-tag">Java</span>
         <span class="skill-tag">Git & GitHub</span>
       </div>
     </section>
 
-    <!-- PROJECTS WITH INTERACTIVE FILTER -->
+    <!-- PROJECTS WITH INTERACTIVE FILTER & FULL CARD CLICK -->
     <section id="projects">
       <h2>🚀 Featured Projects</h2>
+      <p style="font-size: 0.88rem; color: var(--muted); margin-bottom: 1rem;">Tap any project card below to open its GitHub source code.</p>
       <div class="filter-bar">
         <button class="filter-btn active" onclick="filterProjects('all', this)">All (6)</button>
         <button class="filter-btn" onclick="filterProjects('ml', this)">Machine Learning & Analytics</button>
@@ -266,19 +279,7 @@
       </div>
 
       <div class="projects-grid">
-        <div class="project-card" data-category="ml">
+        <a class="project-card" data-category="ml" href="https://github.com/Flipkart_Customer_Satisfaction_-CSAT-_Prediction_using_ML.ipynb" target="_blank">
           <div>
             <h3>Flipkart CSAT Score Prediction</h3>
             <p>Predictive classification pipeline comparing Decision Tree, LightGBM, and Random Forest models to forecast customer satisfaction.</p>
-            <div class="tech-stack">
-              <span class="tech-badge">Python</span>
-              <span class="tech-badge">Random Forest</span>
-              <span class="tech-badge">LightGBM</span>
-            </div>
-          </div>
-          <a class="project-link" href="https://github.com/Flipkart_Customer_Satisfaction_-CSAT-_Prediction_using_ML.ipynb" target="_blank">View Source Code →</a>
-        </div>
-
-        <div class="project-card" data-category="dl">
-          <div>
-            <h3>Brain Tumor MRI Classification</h3>
