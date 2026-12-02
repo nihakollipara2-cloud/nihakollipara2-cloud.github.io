@@ -1,1015 +1,1442 @@
+```html
 <!DOCTYPE html>
-
 <html lang="en">
 
 <head>
-
   <meta charset="UTF-8">
-
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="description" content="Kollipara Niharika's personal portfolio showcasing her skills, projects, and experience in Computer Science, Machine Learning, Deep Learning, and Web Development.">
 
   <title>Kollipara Niharika | Portfolio</title>
 
   <style>
+    :root {
+      --primary: #635bff;
+      --primary-dark: #4840d9;
+      --secondary: #38bdf8;
+      --dark: #10172a;
+      --text: #253047;
+      --muted: #64748b;
+      --background: #f5f7fc;
+      --white: #ffffff;
+      --border: #e2e8f0;
+      --gradient: linear-gradient(135deg, #111a35, #273b75);
+    }
 
-- {
-
-      box-sizing: border-box;
-
+    * {
       margin: 0;
-
       padding: 0;
-
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-
+      box-sizing: border-box;
     }
 
     html {
-
       scroll-behavior: smooth;
-
+      scroll-padding-top: 90px;
     }
 
     body {
-
-      background-color: #f8fafc;
-
-      color: #1e293b;
-
-      line-height: 1.6;
-
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: var(--background);
+      color: var(--text);
+      line-height: 1.7;
     }
 
- 
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    button:focus-visible,
+    a:focus-visible {
+      outline: 3px solid var(--secondary);
+      outline-offset: 4px;
+    }
+
+    /* ================= WELCOME PAGE ================= */
+
+    .welcome {
+      min-height: 100vh;
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 30px 20px;
+      color: white;
+
+      background:
+        radial-gradient(circle at 80% 20%, #465bb5 0, transparent 35%),
+        radial-gradient(circle at 15% 85%, #263f78 0, transparent 35%),
+        linear-gradient(135deg, #10172a, #1c2948 60%, #263b75);
+    }
+
+    .welcome-content {
+      max-width: 850px;
+      width: 100%;
+      animation: fadeIn 1s ease;
+    }
+
+    .monogram {
+      width: 105px;
+      height: 105px;
+      margin: 0 auto 25px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+
+      background: linear-gradient(135deg, #38bdf8, #8b87ff);
+      color: #10172a;
+
+      font-size: 2.3rem;
+      font-weight: 900;
+
+      box-shadow: 0 15px 45px #00000040;
+    }
+
+    .welcome-label {
+      display: inline-block;
+      padding: 8px 18px;
+      border: 1px solid #ffffff45;
+      border-radius: 30px;
+      background: #ffffff12;
+
+      color: #dbeafe;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .welcome-title {
+      display: block;
+      margin: 25px 0 15px;
+      border: none;
+      background: transparent;
+      color: white;
+
+      font-size: clamp(2.3rem, 7vw, 4.5rem);
+      font-weight: 850;
+      letter-spacing: -2px;
+      line-height: 1.15;
+
+      cursor: pointer;
+      transition: color 0.3s, transform 0.3s;
+    }
+
+    .welcome-title:hover {
+      color: #7dd3fc;
+      transform: translateY(-3px);
+    }
+
+    .welcome-description {
+      max-width: 650px;
+      margin: 0 auto 30px;
+      color: #cbd5e1;
+      font-size: 1.15rem;
+    }
+
+    .welcome-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 15px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+
+      min-height: 50px;
+      padding: 12px 24px;
+      border-radius: 10px;
+
+      font-size: 0.95rem;
+      font-weight: 700;
+
+      transition: 0.25s ease;
+    }
+
+    .button:hover {
+      transform: translateY(-3px);
+    }
+
+    .button-primary {
+      background: var(--secondary);
+      color: #082032;
+      border: 1px solid var(--secondary);
+    }
+
+    .button-primary:hover {
+      background: #7dd3fc;
+    }
+
+    .button-outline {
+      border: 1px solid #ffffff70;
+      background: #ffffff10;
+      color: white;
+    }
+
+    .button-outline:hover {
+      background: #ffffff20;
+    }
+
+    .welcome-hint {
+      display: block;
+      margin-top: 35px;
+      color: #94a3b8;
+      font-size: 0.9rem;
+    }
+
+    /* ================= PORTFOLIO ================= */
+
+    #portfolio[hidden] {
+      display: none;
+    }
+
+    #portfolio.visible {
+      display: block;
+      animation: fadeIn 0.5s ease;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(15px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
 
     /* Navigation */
 
-    nav {
-
-      background-color: #ffffff;
-
-      border-bottom: 1px solid #e2e8f0;
-
-      padding: 15px 20px;
-
+    .navbar {
       position: sticky;
-
       top: 0;
-
       z-index: 100;
 
       display: flex;
-
-      justify-content: space-between;
-
       align-items: center;
+      justify-content: space-between;
+      gap: 20px;
 
-      max-width: 100%;
+      padding: 14px max(20px, calc((100vw - 1100px) / 2));
 
+      background: #ffffffee;
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(15px);
     }
 
-    .nav-title {
+    .brand {
+      color: var(--primary);
+      font-size: 1.05rem;
+      font-weight: 850;
+      white-space: nowrap;
+    }
 
-      font-weight: 700;
-
-      font-size: 1.1rem;
-
-      color: #4f46e5;
-
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 5px;
     }
 
     .nav-links a {
+      padding: 9px 13px;
+      border-radius: 8px;
 
-      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.92rem;
+      font-weight: 650;
 
-      color: #475569;
-
-      margin-left: 18px;
-
-      font-weight: 600;
-
-      font-size: 0.95rem;
-
+      transition: 0.2s;
     }
 
     .nav-links a:hover {
-
-      color: #4f46e5;
-
+      background: #eef0ff;
+      color: var(--primary);
     }
 
- 
+    .menu-toggle {
+      display: none;
+      padding: 8px 13px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: white;
+      color: var(--text);
+      font-weight: 700;
+    }
 
-    /* Header / Welcome Banner */
+    /* Profile Hero */
 
-    header {
-
-      background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%);
-
+    .hero {
+      padding: 75px 20px 65px;
       text-align: center;
 
-      padding: 60px 20px;
+      background:
+        radial-gradient(circle at 80% 20%, #d9e4ff 0, transparent 35%),
+        linear-gradient(135deg, #edf0ff, #e8f5ff);
 
-      border-bottom: 1px solid #c7d2fe;
-
+      border-bottom: 1px solid #dce5fa;
     }
 
-    .badge {
-
+    .hero-badge {
       display: inline-block;
-
-      background-color: #ffffff;
-
-      color: #4f46e5;
-
-      padding: 6px 14px;
-
-      border-radius: 20px;
-
-      font-size: 0.85rem;
-
-      font-weight: 700;
-
-      margin-bottom: 14px;
+      padding: 6px 15px;
+      margin-bottom: 18px;
 
       border: 1px solid #c7d2fe;
+      border-radius: 30px;
 
+      background: white;
+      color: var(--primary);
+
+      font-size: 0.85rem;
+      font-weight: 750;
     }
 
-    header h1 {
+    .hero h1 {
+      margin-bottom: 12px;
+      color: var(--dark);
 
-      font-size: 2.5rem;
-
-      color: #0f172a;
-
-      margin-bottom: 10px;
-
+      font-size: clamp(2.3rem, 6vw, 3.8rem);
+      line-height: 1.2;
+      letter-spacing: -1.5px;
     }
 
-    header p {
+    .hero h1 span {
+      color: var(--primary);
+    }
 
+    .hero p {
+      max-width: 700px;
+      margin: 0 auto 28px;
+
+      color: var(--muted);
       font-size: 1.1rem;
-
-      color: #475569;
-
-      max-width: 600px;
-
-      margin: 0 auto 24px;
-
     }
 
-    .btn {
-
-      display: inline-block;
-
-      background-color: #4f46e5;
-
-      color: #ffffff;
-
-      padding: 12px 24px;
-
-      border-radius: 8px;
-
-      text-decoration: none;
-
-      font-weight: 600;
-
-      font-size: 0.95rem;
-
-      margin: 5px;
-
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
     }
 
-    .btn:hover {
-
-      background-color: #4338ca;
-
+    .hero .button-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: white;
     }
 
-    .btn-outline {
-
-      background-color: #ffffff;
-
-      color: #4f46e5;
-
-      border: 1px solid #4f46e5;
-
+    .hero .button-primary:hover {
+      background: var(--primary-dark);
     }
 
-    .btn-outline:hover {
-
-      background-color: #eef2ff;
-
+    .hero .button-outline {
+      color: var(--primary);
+      border-color: #b9c2f7;
+      background: white;
     }
 
- 
-
-    /* Main Layout */
+    /* Main Container */
 
     .container {
-
-      max-width: 960px;
-
-      margin: 30px auto;
-
-      padding: 0 20px;
-
+      width: min(1050px, calc(100% - 36px));
+      margin: 35px auto;
     }
 
- 
-
-    /* Stats Row */
+    /* Statistics */
 
     .stats {
-
       display: grid;
-
       grid-template-columns: repeat(3, 1fr);
-
-      gap: 15px;
-
+      gap: 18px;
       margin-bottom: 30px;
-
     }
 
-    .stat-box {
-
-      background: #ffffff;
-
-      border: 1px solid #e2e8f0;
-
-      border-radius: 12px;
-
-      padding: 20px;
-
+    .stat-card {
+      padding: 23px 15px;
       text-align: center;
 
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 15px;
+
+      box-shadow: 0 5px 20px #1e293b08;
+
+      transition: transform 0.25s;
     }
 
-    .stat-box h2 {
+    .stat-card:hover {
+      transform: translateY(-5px);
+    }
 
-      color: #4f46e5;
-
-      font-size: 1.6rem;
-
+    .stat-card h2 {
       margin-bottom: 4px;
-
+      color: var(--primary);
+      font-size: 1.65rem;
     }
 
-    .stat-box p {
-
-      color: #64748b;
-
+    .stat-card p {
+      color: var(--muted);
       font-size: 0.9rem;
-
       font-weight: 600;
-
     }
-
- 
 
     /* Sections */
 
-    section {
+    .section {
+      padding: 30px;
+      margin-bottom: 25px;
 
-      background: #ffffff;
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 16px;
 
-      border: 1px solid #e2e8f0;
+      box-shadow: 0 5px 20px #1e293b08;
 
-      border-radius: 14px;
-
-      padding: 28px;
-
-      margin-bottom: 28px;
-
+      scroll-margin-top: 90px;
     }
 
-    section h2 {
+    .section-heading {
+      display: flex;
+      align-items: center;
+      gap: 12px;
 
+      margin-bottom: 20px;
+      padding-bottom: 13px;
+
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-icon {
+      width: 42px;
+      height: 42px;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      border-radius: 10px;
+      background: #eef0ff;
+      color: var(--primary);
+
+      font-size: 1.25rem;
+      font-weight: 800;
+    }
+
+    .section-heading h2 {
+      color: var(--dark);
       font-size: 1.5rem;
-
-      color: #0f172a;
-
-      margin-bottom: 14px;
-
-      border-bottom: 2px solid #f1f5f9;
-
-      padding-bottom: 8px;
-
     }
 
- 
+    .section-description {
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    /* About */
+
+    .about-text {
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .about-text strong {
+      color: var(--text);
+    }
+
+    .education-card {
+      margin-top: 22px;
+      padding: 20px;
+
+      border-left: 4px solid var(--primary);
+      border-radius: 10px;
+
+      background: #f8f9ff;
+    }
+
+    .education-card h3 {
+      margin-bottom: 5px;
+      color: var(--dark);
+      font-size: 1.1rem;
+    }
+
+    .education-card p {
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    .education-card .cgpa {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 5px 12px;
+
+      border-radius: 20px;
+      background: #e0e7ff;
+      color: #4338ca;
+
+      font-size: 0.85rem;
+      font-weight: 750;
+    }
 
     /* Skills */
 
+    .skills-group {
+      margin-bottom: 22px;
+    }
+
+    .skills-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .skills-group h3 {
+      margin-bottom: 12px;
+      color: var(--dark);
+      font-size: 1rem;
+    }
+
     .skills-list {
-
       display: flex;
-
       flex-wrap: wrap;
-
       gap: 10px;
-
     }
 
     .skill {
+      padding: 8px 15px;
+      border-radius: 30px;
 
-      background-color: #eef2ff;
-
-      color: #3730a3;
-
-      padding: 8px 16px;
-
-      border-radius: 20px;
+      background: #eef0ff;
+      color: #4338ca;
 
       font-size: 0.9rem;
+      font-weight: 650;
 
-      font-weight: 600;
-
+      transition: 0.2s;
     }
 
- 
+    .skill:hover {
+      background: #dfe3ff;
+      transform: translateY(-2px);
+    }
 
-    /* Projects Grid */
+    /* Projects */
 
     .projects-grid {
-
       display: grid;
-
-      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 18px;
-
     }
 
     .project-card {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
 
-      background-color: #f8fafc;
+      padding: 21px;
 
-      border: 1px solid #e2e8f0;
+      background: #fafbff;
+      border: 1px solid var(--border);
+      border-radius: 13px;
 
-      border-radius: 12px;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
 
-      padding: 20px;
+    .project-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 28px #293f7015;
+      border-color: #c7d2fe;
+    }
 
+    .project-number {
+      margin-bottom: 12px;
+      color: #a5b4fc;
+      font-size: 1.5rem;
+      font-weight: 850;
     }
 
     .project-tag {
-
       display: inline-block;
-
-      background-color: #ccfbf1;
-
-      color: #0f766e;
-
-      font-size: 0.78rem;
-
-      font-weight: 700;
-
-      padding: 4px 10px;
+      margin-bottom: 12px;
+      padding: 5px 10px;
 
       border-radius: 6px;
+      background: #d3faf2;
+      color: #08756b;
 
-      margin-bottom: 10px;
-
+      font-size: 0.75rem;
+      font-weight: 750;
     }
 
     .project-card h3 {
-
-      font-size: 1.1rem;
-
-      color: #0f172a;
-
-      margin-bottom: 8px;
-
+      margin-bottom: 10px;
+      color: var(--dark);
+      font-size: 1.05rem;
+      line-height: 1.45;
     }
 
     .project-card p {
-
-      font-size: 0.92rem;
-
-      color: #475569;
-
-      margin-bottom: 12px;
-
+      margin-bottom: 15px;
+      color: var(--muted);
+      font-size: 0.9rem;
     }
 
     .tech-line {
+      margin-top: auto;
+      padding-top: 10px;
 
+      color: var(--primary);
       font-size: 0.82rem;
-
-      font-weight: 600;
-
-      color: #4f46e5;
-
+      font-weight: 700;
     }
 
- 
+    /* Contact */
+
+    .contact-box {
+      padding: 28px;
+      border-radius: 13px;
+
+      background: linear-gradient(135deg, #eef0ff, #e7f5ff);
+      text-align: center;
+    }
+
+    .contact-box h3 {
+      margin-bottom: 10px;
+      color: var(--dark);
+      font-size: 1.5rem;
+    }
+
+    .contact-box p {
+      margin-bottom: 22px;
+      color: var(--muted);
+    }
+
+    .contact-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .contact-buttons .button-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: white;
+    }
+
+    .contact-buttons .button-outline {
+      background: white;
+      border-color: #c7d2fe;
+      color: var(--primary);
+    }
 
     /* Footer */
 
     footer {
-
+      padding: 28px 20px;
       text-align: center;
 
-      padding: 25px 15px;
-
-      color: #64748b;
+      background: #10172a;
+      color: #94a3b8;
 
       font-size: 0.9rem;
-
     }
 
- 
+    footer strong {
+      color: #c7d2fe;
+    }
+
+    .back-to-top {
+      display: inline-block;
+      margin-top: 10px;
+      color: #7dd3fc;
+      font-weight: 650;
+    }
+
+    /* Responsive Design */
+
+    @media (max-width: 850px) {
+      .projects-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .navbar {
+        padding: 13px 20px;
+      }
+    }
 
     @media (max-width: 600px) {
+      .welcome {
+        padding: 25px 18px;
+      }
 
-      header h1 { font-size: 1.9rem; }
+      .monogram {
+        width: 85px;
+        height: 85px;
+        font-size: 1.8rem;
+      }
 
-      .stats { grid-template-columns: 1fr; }
+      .welcome-title {
+        font-size: 2.3rem;
+        letter-spacing: -1px;
+      }
 
-      nav { flex-direction: column; gap: 8px; }
+      .welcome-description {
+        font-size: 1rem;
+      }
 
-      .nav-links a { margin: 0 8px; }
+      .navbar {
+        flex-wrap: wrap;
+      }
 
+      .menu-toggle {
+        display: inline-flex;
+      }
+
+      .nav-links {
+        display: none;
+        flex-basis: 100%;
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-links a {
+        padding: 11px;
+      }
+
+      .hero {
+        padding: 48px 18px;
+      }
+
+      .hero h1 {
+        font-size: 2.4rem;
+      }
+
+      .stats {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .stat-card {
+        padding: 16px;
+      }
+
+      .container {
+        width: calc(100% - 24px);
+        margin: 20px auto;
+      }
+
+      .section {
+        padding: 20px;
+        margin-bottom: 17px;
+      }
+
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .project-card {
+        padding: 20px;
+      }
+
+      .contact-box {
+        padding: 22px 15px;
+      }
     }
 
-  </style>
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
 
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
- 
+  <!-- ================= WELCOME PAGE ================= -->
 
-  <nav>
+  <section class="welcome" id="welcome">
 
-    <div class="nav-title">Kollipara Niharika Portfolio</div>
+    <div class="welcome-content">
 
-    <div class="nav-links">
+      <div class="monogram">KN</div>
 
-      <a href="#about">About</a>
+      <span class="welcome-label">
+        PERSONAL PORTFOLIO
+      </span>
 
-      <a href="#skills">Skills</a>
+      <button
+        class="welcome-title"
+        id="enterPortfolio"
+        type="button"
+        aria-label="Open Kollipara Niharika's portfolio">
 
-      <a href="#projects">Projects</a>
+        Kollipara Niharika Portfolio
 
-      <a href="#contact">Contact</a>
+      </button>
+
+      <p class="welcome-description">
+        Welcome to my personal portfolio. Explore my academic journey,
+        technical skills, projects, and achievements in Computer Science
+        and technology.
+      </p>
+
+      <div class="welcome-buttons">
+
+        <button
+          class="button button-primary"
+          id="openProfile"
+          type="button">
+
+          Open My Profile &#8594;
+
+        </button>
+
+        <a
+          class="button button-outline"
+          href="https://github.com/nihakollipara2-cloud"
+          target="_blank"
+          rel="noopener noreferrer">
+
+          GitHub Profile
+
+        </a>
+
+      </div>
+
+      <span class="welcome-hint">
+        Click the portfolio title or Open My Profile to continue
+      </span>
 
     </div>
 
-  </nav>
+  </section>
 
- 
 
-  <header>
+  <!-- ================= MAIN PORTFOLIO ================= -->
 
-    <div class="badge">Kollipara Niharika Portfolio</div>
+  <main id="portfolio" hidden>
 
-    <h1>Kollipara Niharika</h1>
+    <!-- Navigation -->
 
-    <p>Machine Learning Enthusiast, Deep Learning Builder & Web Developer</p>
+    <nav class="navbar" aria-label="Main navigation">
 
-    <a href="#projects" class="btn">View My 6 Projects</a>
+      <a href="#top" class="brand">
+        Kollipara Niharika
+      </a>
 
-    <a href="#contact" class="btn btn-outline">Contact Me</a>
+      <button
+        class="menu-toggle"
+        id="menuToggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="navLinks">
 
-  </header>
+        Menu
 
- 
+      </button>
 
-  <div class="container">
+      <div class="nav-links" id="navLinks">
 
-    <div class="stats">
+        <a href="#about">About</a>
 
-      <div class="stat-box">
+        <a href="#education">Education</a>
 
-        <h2>6</h2>
+        <a href="#skills">Skills</a>
 
-        <p>Completed Projects</p>
+        <a href="#projects">Projects</a>
 
-      </div>
-
-      <div class="stat-box">
-
-        <h2>AI & ML</h2>
-
-        <p>Core Focus</p>
-
-      </div>
-
-      <div class="stat-box">
-
-        <h2>Python & Web</h2>
-
-        <p>Tech Stack</p>
+        <a href="#contact">Contact</a>
 
       </div>
 
-    </div>
+    </nav>
 
- 
 
-    <section id="about">
+    <!-- Profile Hero -->
 
-      <h2>About Me</h2>
+    <header class="hero" id="top">
 
-      <p>Hello! I am <strong>Kollipara Niharika</strong>. I focus on building practical solutions in Machine Learning, Deep Learning, Data Analytics, and Web Development. My work includes customer satisfaction prediction, medical image classification, customer segmentation, facial emotion recognition, and responsive web design.</p>
+      <span class="hero-badge">
+        Computer Science Engineering
+      </span>
 
-    </section>
+      <h1>
+        Hi, I'm <span>Kollipara Niharika</span>
+      </h1>
 
- 
+      <p>
+        A Computer Science student passionate about building practical
+        technology solutions through programming, Machine Learning,
+        Deep Learning, Data Analytics, and Web Development.
+      </p>
 
-    <section id="skills">
+      <div class="hero-buttons">
 
-      <h2>Technical Skills</h2>
+        <a href="#projects" class="button button-primary">
+          Explore My Projects
+        </a>
 
-      <div class="skills-list">
-
-        <span class="skill">Python</span>
-
-        <span class="skill">Machine Learning</span>
-
-        <span class="skill">Deep Learning</span>
-
-        <span class="skill">Computer Vision</span>
-
-        <span class="skill">Data Analytics</span>
-
-        <span class="skill">Random Forest & LightGBM</span>
-
-        <span class="skill">Jupyter Notebook</span>
-
-        <span class="skill">HTML5 & CSS3</span>
-
-        <span class="skill">Java</span>
-
-        <span class="skill">Git & GitHub Pages</span>
+        <a href="#contact" class="button button-outline">
+          Contact Me
+        </a>
 
       </div>
 
-    </section>
+    </header>
 
- 
 
-    <section id="projects">
+    <div class="container">
 
-      <h2>My Projects (6)</h2>
+      <!-- Statistics -->
 
-      <div class="projects-grid">
+      <div class="stats">
 
-        <div class="project-card">
-
-          <span class="project-tag">Machine Learning</span>
-
-          <h3>1. Flipkart Customer Satisfaction (CSAT) Prediction</h3>
-
-          <p>Predicted customer satisfaction scores using Decision Tree, LightGBM, and Random Forest models, achieving highest accuracy with Random Forest.</p>
-
-          <div class="tech-line">Python • Random Forest • LightGBM</div>
-
+        <div class="stat-card">
+          <h2>9.43/10</h2>
+          <p>Academic CGPA</p>
         </div>
 
- 
-
-        <div class="project-card">
-
-          <span class="project-tag">Deep Learning</span>
-
-          <h3>2. Brain Tumor MRI Classification</h3>
-
-          <p>Built a deep learning image classification model in Python to detect and classify brain tumors from MRI scan images.</p>
-
-          <div class="tech-line">Python • Deep Learning • Medical Imaging</div>
-
+        <div class="stat-card">
+          <h2>6+</h2>
+          <p>Featured Projects</p>
         </div>
 
- 
-
-        <div class="project-card">
-
-          <span class="project-tag">Data Analytics</span>
-
-          <h3>3. Shopper Spectrum: Customer Segmentation & Recommendation</h3>
-
-          <p>Analyzed customer purchasing behavior to segment shoppers and recommend relevant products.</p>
-
-          <div class="tech-line">Python • Clustering • Recommender System</div>
-
-        </div>
-
- 
-
-        <div class="project-card">
-
-          <span class="project-tag">Computer Vision</span>
-
-          <h3>4. DeepFER: Facial Emotion Recognition</h3>
-
-          <p>Developed a deep learning model to recognize and classify human facial emotions from images.</p>
-
-          <div class="tech-line">Deep Learning • Computer Vision • Jupyter</div>
-
-        </div>
-
- 
-
-        <div class="project-card">
-
-          <span class="project-tag">Data Science</span>
-
-          <h3>5. Tourism Experience Analytics</h3>
-
-          <p>Created a tourism analytics system combining classification, prediction, and personalized travel recommendations.</p>
-
-          <div class="tech-line">Python • Classification • Prediction</div>
-
-        </div>
-
- 
-
-        <div class="project-card">
-
-          <span class="project-tag">Web Development</span>
-
-          <h3>6. Personal Portfolio Website</h3>
-
-          <p>Designed and deployed a mobile-responsive personal portfolio website hosted live on GitHub Pages.</p>
-
-          <div class="tech-line">HTML5 • CSS3 • GitHub Pages</div>
-
+        <div class="stat-card">
+          <h2>CSE Core</h2>
+          <p>Academic Specialization</p>
         </div>
 
       </div>
 
-    </section>
 
- 
+      <!-- About -->
 
-    <section id="contact">
+      <section class="section" id="about">
 
-      <h2>Contact</h2>
+        <div class="section-heading">
 
-      <p style="margin-bottom: 14px;">Email: <strong>niha.kollipara2@gmail.com</strong></p>
-
-      <a href="mailto:niha.kollipara2@gmail.com" class="btn">Send Email</a>
-
-    </section>
-
-  </div>
-
- 
-
-  <footer>
-
-    <p>Developed by Kollipara Niharika</p>
-
-  </footer>
-
- 
-
-</body>
-
-</html>  make this more attractive and informative like first it should be visible like Kollipara Niharika Portfolio then after clciking that my profile has to appear and it should be clickable like
-
-
-<!DOCTYPE html>
-
-<html lang="en">
-
-<head>
-
-  <meta charset="UTF-8">
-
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <meta name="description" content="Kollipara Niharika's portfolio of machine learning, deep learning, analytics, and web development projects.">
-
-  <title>Kollipara Niharika | Portfolio</title>
-
-  <style>
-
-    :root { color-scheme: light; --ink:#172033; --muted:#526078; --blue:#5145e5; --sky:#31b8ee; --line:#dce4f0; --paper:#fff; --wash:#f5f7fb; }
-
-    * { box-sizing:border-box; }
-
-    html { scroll-behavior:smooth; scroll-padding-top:90px; }
-
-    body { margin:0; background:var(--wash); color:var(--ink); font:16px/1.65 "Segoe UI",Tahoma,Geneva,Verdana,sans-serif; }
-
-    a { color:inherit; }
-
-    button,a { -webkit-tap-highlight-color:transparent; }
-
-    button:focus-visible,a:focus-visible { outline:3px solid #31b8ee; outline-offset:3px; }
-
-    .welcome { min-height:100svh; padding:28px; display:grid; place-items:center; text-align:center; color:white; background:radial-gradient(ellipse at 80% 15%,#394fa4 0,transparent 36%),linear-gradient(135deg,#10182c,#202b49 72%,#27396e); }
-
-    .welcome-inner { width:min(760px,100%); }
-
-    .monogram { width:84px;height:84px;margin:0 auto 24px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#41c5ef,#8183ff);color:#10182c;font-weight:800;font-size:1.7rem;box-shadow:0 14px 36px #0a102a66; }
-
-    .eyebrow { display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border:1px solid #ffffff55;border-radius:999px;background:#ffffff10;color:#e4eaff;font-size:.88rem;font-weight:700;letter-spacing:.02em; }
-
-    .welcome h1 { margin:18px 0 8px;font-size:clamp(2.35rem,7vw,4.5rem);line-height:1.08;letter-spacing:-.045em; }
-
-    .welcome p { max-width:600px;margin:0 auto 28px;color:#d8e2fb;font-size:clamp(1rem,2.5vw,1.2rem); }
-
-    .actions { display:flex;flex-wrap:wrap;justify-content:center;gap:12px; }
-
-    .button { display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:11px 20px;border-radius:10px;text-decoration:none;font-weight:700;transition:transform .18s,background .18s; }
-
-    .button:hover { transform:translateY(-2px); }
-
-    .button-primary { background:var(--sky);color:#082032; }
-
-    .button-secondary { border:1px solid #ffffff70;background:#ffffff10;color:white; }
-
-    .hint { display:block;margin-top:28px;color:#c1cbe0;font-size:.88rem; }
-
-    #portfolio { display:none; }
-
-    #portfolio.visible { display:block;animation:appear .45s ease both; }
-
-    @keyframes appear { from {opacity:0;transform:translateY(12px)} to {opacity:1;transform:translateY(0)} }
-
-    .site-nav { position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:12px max(20px,calc((100vw - 1040px)/2));background:#fffF;border-bottom:1px solid var(--line);backdrop-filter:blur(14px); }
-
-    .brand { color:var(--blue);text-decoration:none;font-weight:800; }
-
-    .nav-links { display:flex;align-items:center;gap:6px; }
-
-    .nav-links a { padding:8px 11px;border-radius:8px;text-decoration:none;color:var(--muted);font-size:.93rem;font-weight:650; }
-
-    .nav-links a:hover { background:#eef0ff;color:var(--blue); }
-
-    .menu-toggle { display:none;border:1px solid var(--line);border-radius:8px;background:white;color:var(--ink);padding:8px 11px;font:inherit;font-weight:700; }
-
-    .hero { padding:52px 20px 30px;background:linear-gradient(135deg,#edf0ff,#e5edff);border-bottom:1px solid #d9e0fb;text-align:center; }
-
-    .hero h2 { margin:0 0 8px;font-size:clamp(2rem,5vw,3rem);letter-spacing:-.035em; }
-
-    .hero p { max-width:680px;margin:0 auto 22px;color:var(--muted); }
-
-    .hero .button-secondary { color:var(--blue);border-color:#aab1f6;background:#fff; }
-
-    .container { width:min(960px,calc(100% - 32px));margin:26px auto; }
-
-    .stats { display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:24px; }
-
-    .stat-box,.panel { background:var(--paper);border:1px solid var(--line);border-radius:15px;box-shadow:0 5px 18px #1d31500a; }
-
-    .stat-box { padding:16px;text-align:center; }
-
-    .stat-box strong { display:block;color:var(--blue);font-size:1.35rem; }
-
-    .stat-box span { color:var(--muted);font-size:.9rem; }
-
-    .panel { padding:25px;margin-bottom:22px;scroll-margin-top:88px; }
-
-    .panel h2 { margin:0 0 14px;padding-bottom:10px;border-bottom:1px solid var(--line);font-size:1.45rem;line-height:1.3; }
-
-    .panel p { margin:0;color:var(--muted); }
-
-    .skills { display:flex;flex-wrap:wrap;gap:9px; }
-
-    .skill { padding:7px 13px;border-radius:999px;background:#eef0ff;color:#39328f;font-size:.9rem;font-weight:650; }
-
-    .projects { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px; }
-
-    .project { display:flex;flex-direction:column;align-items:flex-start;padding:18px;border:1px solid var(--line);border-radius:12px;background:#f9faff;transition:transform .18s,box-shadow .18s; }
-
-    .project:hover { transform:translateY(-3px);box-shadow:0 10px 24px #293f7015; }
-
-    .project-tag { display:inline-block;margin-bottom:9px;padding:3px 9px;border-radius:6px;background:#d3faf2;color:#08756b;font-size:.76rem;font-weight:750; }
-
-    .project h3 { margin:0 0 8px;font-size:1.02rem;line-height:1.42; }
-
-    .project p { margin:0 0 11px;font-size:.9rem; }
-
-    .tech-line { margin-top:auto;color:var(--blue);font-size:.81rem;font-weight:650; }
-
-    .contact-actions { display:flex;flex-wrap:wrap;gap:10px;margin-top:16px; }
-
-    .contact-actions .button-secondary { color:var(--blue);border-color:var(--line); }
-
-    footer { padding:20px;text-align:center;color:var(--muted);font-size:.9rem; }
-
-    @media(max-width:760px) { .projects {grid-template-columns:repeat(2,minmax(0,1fr));} }
-
-    @media(max-width:560px) {
-
-      .welcome {min-height:92svh;padding:22px;}
-
-      .site-nav {padding:10px 16px;flex-wrap:wrap;}
-
-      .menu-toggle {display:inline-flex;}
-
-      .nav-links {display:none;flex-basis:100%;flex-direction:column;align-items:stretch;padding:5px 0 2px;}
-
-      .nav-links.open {display:flex;}
-
-      .nav-links a {padding:10px 8px;}
-
-      .hero {padding:38px 18px 26px;}
-
-      .stats {grid-template-columns:1fr;gap:10px;}
-
-      .stat-box {padding:12px;}
-
-      .container {width:min(100% - 24px,520px);margin:18px auto;}
-
-      .panel {padding:19px;margin-bottom:16px;}
-
-      .projects {grid-template-columns:1fr;}
-
-    }
-
-    @media(prefers-reduced-motion:reduce) { html{scroll-behavior:auto} *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important} }
-
-  </style>
-
-</head>
-
-<body>
-
-  <main>
-
-    <section class="welcome" id="welcome" aria-labelledby="welcome-title">
-
-      <div class="welcome-inner">
-
-        <div class="monogram" aria-hidden="true">KN</div>
-
-        <span class="eyebrow">Kollipara Niharika Portfolio</span>
-
-        <h1 id="welcome-title">Welcome to my portfolio</h1>
-
-        <p>Machine Learning enthusiast, deep learning builder, and web developer. Explore my work, skills, and contact details.</p>
-
-        <div class="actions">
-
-          <button class="button button-primary" id="enterPortfolio" type="button">Open My Profile</button>
-
-          <a class="button button-secondary" href="https://github.com/nihakollipara2-cloud" target="_blank" rel="noopener noreferrer">GitHub Profile</a>
-
-        </div>
-
-        <span class="hint">Select “Open My Profile” to view the portfolio</span>
-
-      </div>
-
-    </section>
-
- 
-
-    <div id="portfolio">
-
-      <nav class="site-nav" aria-label="Main navigation">
-
-        <a class="brand" href="#top">Kollipara Niharika</a>
-
-        <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="navLinks">Menu</button>
-
-        <div class="nav-links" id="navLinks">
-
-          <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
-
-        </div>
-
-      </nav>
-
-      <div id="top" class="hero">
-
-        <h2>Kollipara Niharika</h2>
-
-        <p>Machine Learning Enthusiast, Deep Learning Builder &amp; Web Developer</p>
-
-        <div class="actions">
-
-          <a class="button button-primary" href="#projects">Explore Projects</a>
-
-          <a class="button button-secondary" href="#contact">Contact Me</a>
-
-        </div>
-
-      </div>
-
-      <div class="container">
-
-        <div class="stats" aria-label="Portfolio highlights">
-
-          <div class="stat-box"><strong>6</strong><span>Featured projects</span></div>
-
-          <div class="stat-box"><strong>AI &amp; ML</strong><span>Core focus</span></div>
-
-          <div class="stat-box"><strong>Python &amp; Web</strong><span>Technology areas</span></div>
-
-        </div>
-
-        <section class="panel" id="about">
+          <div class="section-icon">01</div>
 
           <h2>About Me</h2>
 
-          <p>Hello! I am <strong>Kollipara Niharika</strong>. I focus on building practical solutions in Machine Learning, Deep Learning, Data Analytics, and Web Development. My work includes customer satisfaction prediction, medical image classification, customer segmentation, facial emotion recognition, and responsive web design.</p>
+        </div>
 
-        </section>
+        <p class="about-text">
 
-        <section class="panel" id="skills">
+          Hello! I am <strong>Kollipara Niharika</strong>, a Computer
+          Science and Engineering student at VIT-AP University.
+
+          <br><br>
+
+          I enjoy exploring new technologies and developing projects
+          that solve real-world problems. My interests include
+          Machine Learning, Deep Learning, Data Analytics,
+          Computer Vision, and Software Development.
+
+          <br><br>
+
+          Through my projects, I have gained practical experience in
+          data preprocessing, model development, classification,
+          prediction, customer segmentation, and building interactive
+          applications.
+
+          <br><br>
+
+          I am continuously improving my programming and problem-solving
+          skills while exploring opportunities to learn and contribute
+          to meaningful technology projects.
+
+        </p>
+
+      </section>
+
+
+      <!-- Education -->
+
+      <section class="section" id="education">
+
+        <div class="section-heading">
+
+          <div class="section-icon">02</div>
+
+          <h2>Education</h2>
+
+        </div>
+
+        <div class="education-card">
+
+          <h3>
+            Bachelor of Technology (B.Tech)
+          </h3>
+
+          <p>
+            Computer Science and Engineering – Core
+          </p>
+
+          <p>
+            VIT-AP University
+          </p>
+
+          <p>
+            Expected Graduation: 2028
+          </p>
+
+          <span class="cgpa">
+            CGPA: 9.43 / 10
+          </span>
+
+        </div>
+
+      </section>
+
+
+      <!-- Skills -->
+
+      <section class="section" id="skills">
+
+        <div class="section-heading">
+
+          <div class="section-icon">03</div>
 
           <h2>Technical Skills</h2>
 
-          <div class="skills">
+        </div>
 
-            <span class="skill">Python</span><span class="skill">Machine Learning</span><span class="skill">Deep Learning</span><span class="skill">Computer Vision</span><span class="skill">Data Analytics</span><span class="skill">Random Forest &amp; LightGBM</span><span class="skill">Jupyter Notebook</span><span class="skill">HTML5 &amp; CSS3</span><span class="skill">Java</span><span class="skill">Git &amp; GitHub Pages</span>
+        <p class="section-description">
+          Technologies and tools I have worked with through my coursework
+          and projects.
+        </p>
 
-          </div>
+        <div class="skills-group">
 
-        </section>
+          <h3>Programming Languages</h3>
 
-        <section class="panel" id="projects">
+          <div class="skills-list">
 
-          <h2>My Projects (6)</h2>
+            <span class="skill">Python</span>
 
-          <div class="projects">
+            <span class="skill">Java</span>
 
-            <article class="project"><span class="project-tag">Machine Learning</span><h3>1. Flipkart Customer Satisfaction (CSAT) Prediction</h3><p>Predicted customer satisfaction scores using Decision Tree, LightGBM, and Random Forest models, achieving the highest accuracy with Random Forest.</p><div class="tech-line">Python · Random Forest · LightGBM</div></article>
+            <span class="skill">HTML5</span>
 
-            <article class="project"><span class="project-tag">Deep Learning</span><h3>2. Brain Tumor MRI Classification</h3><p>Built a deep learning image classification model in Python to detect and classify brain tumors from MRI scan images.</p><div class="tech-line">Python · Deep Learning · Medical Imaging</div></article>
-
-            <article class="project"><span class="project-tag">Data Analytics</span><h3>3. Shopper Spectrum: Customer Segmentation &amp; Recommendation</h3><p>Analyzed customer purchasing behavior to segment shoppers and recommend relevant products.</p><div class="tech-line">Python · Clustering · Recommender System</div></article>
-
-            <article class="project"><span class="project-tag">Computer Vision</span><h3>4. DeepFER: Facial Emotion Recognition</h3><p>Developed a deep learning model to recognize and classify human facial emotions from images.</p><div class="tech-line">Deep Learning · Computer Vision · Jupyter</div></article>
-
-            <article class="project"><span class="project-tag">Data Science</span><h3>5. Tourism Experience Analytics</h3><p>Created a tourism analytics system combining classification, prediction, and personalized travel recommendations.</p><div class="tech-line">Python · Classification · Prediction</div></article>
-
-            <article class="project"><span class="project-tag">Web Development</span><h3>6. Personal Portfolio Website</h3><p>Designed and deployed a mobile-responsive personal portfolio website hosted on GitHub Pages.</p><div class="tech-line">HTML5 · CSS3 · GitHub Pages</div></article>
+            <span class="skill">CSS3</span>
 
           </div>
 
-        </section>
+        </div>
 
-        <section class="panel" id="contact">
+        <div class="skills-group">
 
-          <h2>Contact</h2>
+          <h3>AI, Machine Learning & Data</h3>
 
-          <p>For questions or collaboration, contact me by email or visit my GitHub profile.</p>
+          <div class="skills-list">
 
-          <div class="contact-actions">
+            <span class="skill">Machine Learning</span>
 
-            <a class="button button-primary" href="mailto:niha.kollipara2@gmail.com">Email Niharika</a>
+            <span class="skill">Deep Learning</span>
 
-            <a class="button button-secondary" href="https://github.com/nihakollipara2-cloud" target="_blank" rel="noopener noreferrer">GitHub Profile</a>
+            <span class="skill">Computer Vision</span>
+
+            <span class="skill">Data Analytics</span>
+
+            <span class="skill">Random Forest</span>
+
+            <span class="skill">LightGBM</span>
+
+            <span class="skill">CNN</span>
+
+            <span class="skill">Clustering</span>
 
           </div>
 
-        </section>
+        </div>
 
-      </div>
+        <div class="skills-group">
 
-      <footer><p>Designed and developed by Kollipara Niharika</p></footer>
+          <h3>Tools & Platforms</h3>
+
+          <div class="skills-list">
+
+            <span class="skill">Jupyter Notebook</span>
+
+            <span class="skill">Google Colab</span>
+
+            <span class="skill">Streamlit</span>
+
+            <span class="skill">Git</span>
+
+            <span class="skill">GitHub</span>
+
+            <span class="skill">GitHub Pages</span>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- Projects -->
+
+      <section class="section" id="projects">
+
+        <div class="section-heading">
+
+          <div class="section-icon">04</div>
+
+          <h2>My Projects</h2>
+
+        </div>
+
+        <p class="section-description">
+          A collection of projects demonstrating my learning,
+          technical skills, and practical development experience.
+        </p>
+
+        <div class="projects-grid">
+
+
+          <!-- Project 1 -->
+
+          <article class="project-card">
+
+            <span class="project-number">01</span>
+
+            <span class="project-tag">
+              Machine Learning
+            </span>
+
+            <h3>
+              Flipkart Customer Satisfaction Prediction
+            </h3>
+
+            <p>
+              Developed a machine learning solution to predict customer
+              satisfaction scores using customer support data.
+              Compared multiple models and achieved the best accuracy
+              with Random Forest.
+            </p>
+
+            <div class="tech-line">
+              Python · Random Forest · LightGBM
+            </div>
+
+          </article>
+
+
+          <!-- Project 2 -->
+
+          <article class="project-card">
+
+            <span class="project-number">02</span>
+
+            <span class="project-tag">
+              Deep Learning
+            </span>
+
+            <h3>
+              Skin Cancer Detection
+            </h3>
+
+            <p>
+              Developed a deep learning-based skin lesion
+              classification project using the HAM10000 dataset.
+              Applied image preprocessing and augmentation to
+              address class imbalance.
+            </p>
+
+            <div class="tech-line">
+              Python · CNN · TensorFlow
+            </div>
+
+          </article>
+
+
+          <!-- Project 3 -->
+
+          <article class="project-card">
+
+            <span class="project-number">03</span>
+
+            <span class="project-tag">
+              Data Analytics
+            </span>
+
+            <h3>
+              Shopper Spectrum
+            </h3>
+
+            <p>
+              Analyzed customer purchasing behavior using RFM
+              analysis and clustering. Developed a product
+              recommendation system based on purchase patterns.
+            </p>
+
+            <div class="tech-line">
+              Python · Clustering · Recommendation System
+            </div>
+
+          </article>
+
+
+          <!-- Project 4 -->
+
+          <article class="project-card">
+
+            <span class="project-number">04</span>
+
+            <span class="project-tag">
+              Computer Vision
+            </span>
+
+            <h3>
+              DeepFER – Facial Emotion Recognition
+            </h3>
+
+            <p>
+              Built a deep learning model to recognize and classify
+              facial emotions from images using image processing
+              and neural network techniques.
+            </p>
+
+            <div class="tech-line">
+              Python · CNN · Computer Vision
+            </div>
+
+          </article>
+
+
+          <!-- Project 5 -->
+
+          <article class="project-card">
+
+            <span class="project-number">05</span>
+
+            <span class="project-tag">
+              Data Science
+            </span>
+
+            <h3>
+              Tourism Experience Analytics
+            </h3>
+
+            <p>
+              Developed an interactive tourism analytics application
+              combining classification, prediction, and
+              personalized travel recommendations.
+            </p>
+
+            <div class="tech-line">
+              Python · Machine Learning · Streamlit
+            </div>
+
+          </article>
+
+
+          <!-- Project 6 -->
+
+          <article class="project-card">
+
+            <span class="project-number">06</span>
+
+            <span class="project-tag">
+              Artificial Intelligence
+            </span>
+
+            <h3>
+              Nexus Multiagent System
+            </h3>
+
+            <p>
+              Explored a multiagent-based project focused on
+              coordinating intelligent agents to perform tasks
+              and support collaborative problem-solving.
+            </p>
+
+            <div class="tech-line">
+              Python · AI · Multiagent Systems
+            </div>
+
+          </article>
+
+
+        </div>
+
+      </section>
+
+
+      <!-- Contact -->
+
+      <section class="section" id="contact">
+
+        <div class="section-heading">
+
+          <div class="section-icon">05</div>
+
+          <h2>Contact Me</h2>
+
+        </div>
+
+        <div class="contact-box">
+
+          <h3>Let's Connect!</h3>
+
+          <p>
+            Feel free to contact me for internships, project
+            collaborations, or professional opportunities.
+          </p>
+
+          <div class="contact-buttons">
+
+            <a
+              class="button button-primary"
+              href="mailto:niha.kollipara2@gmail.com">
+
+              Email Me
+
+            </a>
+
+            <a
+              class="button button-outline"
+              href="https://github.com/nihakollipara2-cloud"
+              target="_blank"
+              rel="noopener noreferrer">
+
+              GitHub
+
+            </a>
+
+            <a
+              class="button button-outline"
+              href="https://www.linkedin.com/in/kollipara-niharika-623187356"
+              target="_blank"
+              rel="noopener noreferrer">
+
+              LinkedIn
+
+            </a>
+
+          </div>
+
+        </div>
+
+      </section>
 
     </div>
 
+
+    <!-- Footer -->
+
+    <footer>
+
+      <p>
+        Designed and developed by
+        <strong>Kollipara Niharika</strong>
+      </p>
+
+      <p>
+        Computer Science Engineering | VIT-AP University
+      </p>
+
+      <a href="#top" class="back-to-top">
+        Back to Top &#8593;
+      </a>
+
+    </footer>
+
   </main>
+
+
+  <!-- ================= JAVASCRIPT ================= -->
 
   <script>
 
-    const enterButton = document.getElementById('enterPortfolio');
+    // Open the portfolio when the title or button is clicked
 
-    const portfolio = document.getElementById('portfolio');
+    const welcome = document.getElementById("welcome");
 
-    enterButton.addEventListener('click', () => {
+    const portfolio = document.getElementById("portfolio");
 
-      portfolio.classList.add('visible');
+    const enterPortfolio = document.getElementById("enterPortfolio");
 
-      document.getElementById('welcome').hidden = true;
+    const openProfile = document.getElementById("openProfile");
 
-      window.scrollTo({ top: 0, behavior: 'smooth' });
 
-      document.querySelector('.brand').focus({ preventScroll: true });
+    function showPortfolio() {
+
+      welcome.style.display = "none";
+
+      portfolio.hidden = false;
+
+      portfolio.classList.add("visible");
+
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+
+    }
+
+
+    enterPortfolio.addEventListener("click", showPortfolio);
+
+    openProfile.addEventListener("click", showPortfolio);
+
+
+    // Mobile navigation menu
+
+    const menuToggle = document.getElementById("menuToggle");
+
+    const navLinks = document.getElementById("navLinks");
+
+
+    menuToggle.addEventListener("click", function () {
+
+      const isOpen = navLinks.classList.toggle("open");
+
+      menuToggle.setAttribute(
+        "aria-expanded",
+        String(isOpen)
+      );
 
     });
 
-    const menuToggle = document.getElementById('menuToggle');
 
-    const navLinks = document.getElementById('navLinks');
+    // Close the mobile menu after clicking a navigation link
 
-    menuToggle.addEventListener('click', () => {
+    navLinks.addEventListener("click", function (event) {
 
-      const isOpen = navLinks.classList.toggle('open');
+      if (event.target.closest("a")) {
 
-      menuToggle.setAttribute('aria-expanded', String(isOpen));
+        navLinks.classList.remove("open");
 
-    });
-
-    navLinks.addEventListener('click', (event) => {
-
-      if (event.target.closest('a')) {
-
-        navLinks.classList.remove('open');
-
-        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.setAttribute(
+          "aria-expanded",
+          "false"
+        );
 
       }
 
@@ -1020,3 +1447,4 @@
 </body>
 
 </html>
+```
